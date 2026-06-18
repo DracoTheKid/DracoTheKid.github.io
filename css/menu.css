@@ -1,0 +1,214 @@
+/* ===========================================================
+   menu.css — file-select screen ONLY (menu.html)
+   Shared chrome comes from style.css. This styles the framed
+   save panel, its rows, and the footer commands.
+
+   ORIGINAL homage to SNES-era action-RPG file selects —
+   original icons, frame, palette. No game assets used.
+   =========================================================== */
+
+#menu-screen {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+#save-window {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header plaque, top-left ── */
+#menu-header {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 3px solid var(--gold-dim);
+  border-bottom: none;
+  background: rgba(28, 20, 14, 0.95);
+  padding: 12px 24px 10px;
+  margin-left: 18px;
+  position: relative;
+  z-index: 2;
+  box-shadow: inset 0 0 0 2px rgba(10, 8, 4, 0.9), inset 0 0 0 4px var(--gold-dim);
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.3s forwards;
+}
+#menu-header h1 {
+  font-size: clamp(13px, 2.4vw, 20px);
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-shadow: 2px 2px 0 #8a5e00, 4px 4px 0 #4a3000;
+}
+/* little pixel hearts beside the title — original art, very on-genre */
+#menu-header .hearts { display: flex; gap: 5px; }
+#menu-header .hearts svg { width: 16px; height: 14px; fill: #d8483f; }
+
+/* ── The big save panel with an ornate double frame ── */
+#save-panel {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 4px solid var(--gold-dim);
+  background: rgba(26, 19, 32, 0.6);
+  padding: 22px 26px;
+  min-height: 62vh;
+  /* inset lines create the classic double-frame look */
+  box-shadow:
+    inset 0 0 0 3px rgba(10, 8, 4, 0.85),
+    inset 0 0 0 5px var(--gold-dim);
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.45s forwards;
+}
+
+/* Corner ornaments (gold pixel gems) */
+.panel-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  z-index: 3;
+}
+.panel-corner.tl { top: -8px; left: -8px; }
+.panel-corner.tr { top: -8px; right: -8px; }
+.panel-corner.bl { bottom: -8px; left: -8px; }
+.panel-corner.br { bottom: -8px; right: -8px; }
+
+/* ── Save list: only 3, so spread them to fill the panel ── */
+#save-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;   /* even gaps, no dead space */
+}
+
+/* ── A single save row ── */
+.save-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 18px;
+  border: 2px solid transparent;
+  cursor: none;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards;
+}
+.save-slot:nth-of-type(1) { animation-delay: 0.6s; }
+.save-slot:nth-of-type(2) { animation-delay: 0.72s; }
+.save-slot:nth-of-type(3) { animation-delay: 0.84s; }
+
+.save-slot.active {
+  border-color: var(--gold);
+  background: rgba(240, 192, 64, 0.09);
+  transform: translateX(6px);
+}
+
+/* ── The pointer cursor (the part you liked — kept as-is) ── */
+.slot-cursor {
+  flex-shrink: 0;
+  width: 20px;
+  font-size: 15px;
+  color: var(--gold);
+  visibility: hidden;
+}
+.menu-item.active .slot-cursor {
+  visibility: visible;
+  animation: pointerBob 0.6s ease-in-out infinite;
+}
+@keyframes pointerBob {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-5px); }
+}
+
+/* ── Portrait icon box ── */
+.slot-icon {
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border: 2px solid var(--border-color);
+  background: #0e0c1e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.12s ease;
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,0.4);
+}
+.slot-icon svg {
+  width: 68%;
+  height: 68%;
+  fill: var(--text-dim);
+  transition: fill 0.12s ease;
+}
+.save-slot.active .slot-icon { border-color: var(--gold); }
+.save-slot.active .slot-icon svg { fill: var(--gold); }
+
+.slot-number {
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--gold-dim);
+  min-width: 22px;
+  text-align: center;
+}
+.save-slot.active .slot-number { color: var(--gold); }
+
+.slot-info { flex: 1; }
+.slot-title {
+  font-size: 13px;
+  color: var(--text-main);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.slot-sub {
+  font-size: 7px;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  line-height: 1.7;
+}
+.slot-stat {
+  flex-shrink: 0;
+  font-size: 7px;
+  color: var(--gold-dim);
+  text-align: right;
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+  white-space: nowrap;
+}
+
+/* ── Footer commands (replaces "copy/erase player") ── */
+#menu-commands {
+  display: flex;
+  gap: 28px;
+  margin-top: 14px;
+  padding: 16px 18px 4px;
+  border-top: 2px dashed var(--gold-dim);
+}
+.command {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: none;
+  opacity: 0;
+  animation: fadeUp 0.5s ease 0.95s forwards;
+}
+.command .cmd-label {
+  font-size: 9px;
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+  transition: color 0.12s ease;
+}
+.command.active .cmd-label { color: var(--gold); }
+.command .slot-cursor { width: 16px; font-size: 12px; }
