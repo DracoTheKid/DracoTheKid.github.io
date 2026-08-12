@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marko — Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="transition"></div>
+  <div id="starfield"></div>
+
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="h-line top"></div><div class="h-line bot"></div>
+
+  <div id="top-bar">
+    <span>© 2025 MARKO</span>
+    <span>PROFILE</span>
+  </div>
+
+  <div id="shout"><div class="bubble">SHIP IT!</div></div>
+
+  <!-- RESUME MODAL (placeholder) -->
+  <div id="resume-modal" class="modal is-hidden">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span>RÉSUMÉ — MARKOANTONIO DURAN</span>
+        <button class="modal-close" id="resume-close" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Placeholder "browser render". To show the real PDF, replace this
+             whole .resume-preview with:
+             <iframe src="assets/resume/MD_Resume.pdf" title="Resume"></iframe> -->
+        <div class="resume-preview">
+          <div class="rp-name">Markoantonio Duran</div>
+          <div class="rp-sub">Software Engineer · Game Designer · Artist</div>
+          <div class="rp-bar w90"></div>
+          <div class="rp-bar w80"></div>
+          <div class="rp-bar w60"></div>
+          <div class="rp-gap"></div>
+          <div class="rp-bar w70"></div>
+          <div class="rp-bar w90"></div>
+          <div class="rp-bar w50"></div>
+          <div class="rp-gap"></div>
+          <div class="rp-bar w80"></div>
+          <div class="rp-bar w60"></div>
+          <div class="rp-note">Résumé preview placeholder — drop <b>MD_Resume.pdf</b> into <b>assets/resume/</b> and swap in an &lt;iframe&gt; to render the real thing.</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <a class="cta-btn" id="resume-download" href="assets/resume/MD_Resume.pdf" download>DOWNLOAD PDF &#9660;</a>
+        <button class="cta-btn ghost" id="resume-close2">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="about-screen">
+    <div id="about-window">
+
+      <div id="about-header"><h1>PROFILE</h1></div>
+
+      <div id="profile-panel">
+        <span class="pcorner tl"></span><span class="pcorner tr"></span>
+        <span class="pcorner bl"></span><span class="pcorner br"></span>
+
+        <div class="profile-top">
+          <div class="portrait-col">
+            <div class="portrait" id="portrait"></div>
+            <button class="resume-btn" id="resume-btn">VIEW RÉSUMÉ</button>
+          </div>
+
+          <div class="profile-detail">
+            <div class="name-bar">
+              <span class="pname" id="p-name">MARKOANTONIO DURAN</span>
+              <span class="page" id="p-age">AGE: 25</span>
+            </div>
+            <div class="role-line" id="p-role"></div>
+
+            <!-- COMPACT view -->
+            <div id="compact">
+              <div class="desc" id="p-desc"></div>
+              <div class="skills-row" id="skills-row">
+                <div class="skills-label" id="p-skills-label">CORE SKILLS</div>
+                <div class="skills-tags" id="p-skills"></div>
+              </div>
+              <div class="compact-links is-hidden" id="p-links"></div>
+              <button class="cta-btn is-hidden" id="compact-cta"></button>
+            </div>
+
+            <!-- RICH intro (MARKO) -->
+            <div id="intro-block">
+              <p class="intro">
+                I am a man of many talents, with a strong passion for the creative. Right now I am a
+                front-end engineer at CollabLab, where I build the responsive interfaces and reusable
+                component libraries behind a live collaboration platform that helps people learn,
+                build, and work together from anywhere. Outside of that, I worked as a mechatronics
+                engineer at Wayward Toy Theater, building AI-integrated animatronics for a non-profit
+                and bringing physical characters to life on a tight timeline. However, it always comes
+                back to the creative for me: I do graphic design for a beauty product start-up, and I
+                sculpt 3D geometry in Blender for personal and professional work, as well as indulging
+                in a bunch of other creative pastimes, such as cooking and playing the piano. Why be
+                good at one thing, when I can be good at it all!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Roster of classes -->
+        <div class="roster" id="roster">
+          <div class="profile-thumb active" data-i="0">
+            <div class="thumb-box"><svg viewBox="0 0 96 96" aria-hidden="true">
+              <rect x="36" y="16" width="24" height="24"/><rect x="42" y="40" width="12" height="6"/>
+              <rect x="30" y="52" width="36" height="8"/><rect x="22" y="60" width="52" height="22"/>
+            </svg></div><span class="thumb-label">MARKO</span>
+          </div>
+          <div class="profile-thumb" data-i="1">
+            <div class="thumb-box"><svg viewBox="0 0 96 96" aria-hidden="true">
+              <rect x="16" y="24" width="64" height="6"/><rect x="16" y="64" width="64" height="6"/>
+              <rect x="16" y="24" width="6" height="46"/><rect x="74" y="24" width="6" height="46"/>
+              <rect x="30" y="40" width="6" height="6"/><rect x="36" y="46" width="6" height="6"/>
+              <rect x="30" y="52" width="6" height="6"/><rect x="46" y="52" width="16" height="6"/>
+            </svg></div><span class="thumb-label">SOFTWARE</span>
+          </div>
+          <div class="profile-thumb" data-i="2">
+            <div class="thumb-box"><svg viewBox="0 0 96 96" aria-hidden="true">
+              <rect x="18" y="38" width="60" height="26"/><rect x="14" y="44" width="8" height="14"/>
+              <rect x="74" y="44" width="8" height="14"/>
+              <rect x="28" y="48" width="12" height="4" fill="#0e0c1e"/><rect x="32" y="44" width="4" height="12" fill="#0e0c1e"/>
+              <rect x="58" y="44" width="6" height="6" fill="#0e0c1e"/><rect x="66" y="50" width="6" height="6" fill="#0e0c1e"/>
+            </svg></div><span class="thumb-label">GAME</span>
+          </div>
+          <div class="profile-thumb" data-i="3">
+            <div class="thumb-box"><svg viewBox="0 0 96 96" aria-hidden="true">
+              <circle cx="48" cy="48" r="28"/><circle cx="58" cy="60" r="7" fill="#0e0c1e"/>
+              <circle cx="38" cy="38" r="4" fill="#0e0c1e"/><circle cx="54" cy="34" r="4" fill="#0e0c1e"/>
+              <circle cx="34" cy="54" r="4" fill="#0e0c1e"/>
+            </svg></div><span class="thumb-label">ART</span>
+          </div>
+          <div class="profile-thumb" data-i="4">
+            <div class="thumb-box"><svg viewBox="0 0 96 96" aria-hidden="true">
+              <rect x="38" y="22" width="20" height="10"/><rect x="43" y="26" width="10" height="6" fill="#0e0c1e"/>
+              <rect x="20" y="32" width="56" height="44"/><rect x="44" y="48" width="8" height="8" fill="#0e0c1e"/>
+            </svg></div><span class="thumb-label">EXP</span>
+          </div>
+          <div class="profile-thumb" data-i="5">
+            <div class="thumb-box"><svg viewBox="0 0 96 96" aria-hidden="true">
+              <polygon points="48,20 82,34 48,48 14,34"/><rect x="30" y="42" width="36" height="16"/>
+              <rect x="80" y="34" width="3" height="20"/><rect x="77" y="54" width="9" height="7"/>
+            </svg></div><span class="thumb-label">EDU</span>
+          </div>
+          <div class="profile-thumb" data-i="6">
+            <div class="thumb-box"><svg viewBox="0 0 96 96" aria-hidden="true">
+              <polygon points="48,12 54,42 84,48 54,54 48,84 42,54 12,48 42,42"/>
+            </svg></div><span class="thumb-label">EXTRAS</span>
+          </div>
+          <div class="profile-thumb" data-i="7">
+            <div class="thumb-box"><svg viewBox="0 0 96 96" aria-hidden="true">
+              <rect x="16" y="22" width="64" height="42"/><polygon points="28,64 28,80 46,64"/>
+              <rect x="30" y="38" width="8" height="8" fill="#0e0c1e"/><rect x="44" y="38" width="8" height="8" fill="#0e0c1e"/>
+              <rect x="58" y="38" width="8" height="8" fill="#0e0c1e"/>
+            </svg></div><span class="thumb-label">CONNECT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RICH extras (MARKO only) — character-sheet layout -->
+      <div id="rich-extra">
+        <div class="sheet">
+          <div class="sheet-col">
+            <div class="section-label">DOSSIER</div>
+            <div class="dossier-list">
+              <div class="dossier-row"><span class="d-label">CURRENT CLASS</span><span class="d-value">Front-End Software Engineer</span></div>
+              <div class="dossier-row"><span class="d-label">STUDIO</span><span class="d-value">CollabLab</span></div>
+              <div class="dossier-row"><span class="d-label">EDUCATION</span><span class="d-value">RPI · M.S. Critical Game Design '25</span></div>
+              <div class="dossier-row"><span class="d-label">SIDE QUEST</span><span class="d-value">Animatronics @ Wayward Toy Theater</span></div>
+              <div class="dossier-row"><span class="d-label">LEADERSHIP</span><span class="d-value">Alpha Sigma Phi — President</span></div>
+              <div class="dossier-row"><span class="d-label">CERTIFIED</span><span class="d-value">AWS Cloud Practitioner</span></div>
+            </div>
+          </div>
+          <div class="sheet-col">
+            <div class="section-label">PROFICIENCIES</div>
+            <ul class="strengths">
+              <li class="strength"><b>Front-end that ships</b> — responsive UI, reusable component libraries, and design systems built to survive real review.</li>
+              <li class="strength"><b>Full-stack range</b> — comfortable moving from front-end UX to Node/Express APIs and databases without losing the thread.</li>
+              <li class="strength"><b>Game &amp; systems design</b> — an M.S. in Critical Game Design and an LLM-powered AI debate framework to show for it.</li>
+              <li class="strength"><b>Design &amp; 3D modeling</b> — graphic design for brand and product work, plus 3D modeling and sculpting in Blender and Fusion 360.</li>
+              <li class="strength"><b>Cloud &amp; IT ops</b> — AWS Certified Cloud Practitioner, with data-center monitoring, alert triage, and Linux/Windows fundamentals.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-label">TOOLKIT</div>
+        <div class="stack" id="stack"></div>
+      </div>
+
+      <!-- Project highlights for compact profiles (below the panel, like the about-me extras) -->
+      <div id="compact-extra" class="is-hidden">
+        <div id="p-projects"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="bottom-bar">
+    <span><span class="key">&#8592;&#8594;</span>SWITCH</span>
+    <span><span class="key">O</span>OBJECT</span>
+    <span><span class="key">ESC</span>BACK</span>
+  </div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>
